@@ -1,0 +1,28 @@
+matematika-learn-ground/
+├── client/                         # Frontend (Vue)
+│   └── src/
+│       ├── components/
+│       │   └── AppNavbar.vue       # Wadah tipis: Matematika | Learn Ground + Game | Alat | Belajar
+│       ├── router/
+│       │   └── index.js            # Rute /alat, /game, /belajar + sub-rute fitur
+│       ├── services/
+│       │   └── api.js              # Pintu keluar ke Express (fetch/axios)
+│       └── features/
+│           ├── tabel-generator/    # Alat: Tabel Matematika Generator
+│           │   ├── generator.js    # Logika murni bikin baris/kolom tabel
+│           │   └── TabelGeneratorView.vue
+│           ├── kuis-perkalian/     # Game: Kuis Perkalian 1-20
+│           │   ├── soal.js         # Logika acak soal & cek jawaban
+│           │   └── KuisPerkalianView.vue
+│           └── matriks-pemula/     # Belajar: Matriks untuk pemula
+│               ├── operasi.js      # Logika murni (tambah, kali, determinan)
+│               └── MatriksPemulaView.vue
+└── server/                         # Backend (Node + Express + MongoDB)
+    └── src/
+        ├── config/
+        │   └── db.js               # Koneksi MongoDB
+        ├── models/
+        │   └── SkorKuis.js         # Skema riwayat skor (mulai dari yang kepakai dulu)
+        ├── routes/
+        │   └── skor.js             # Endpoint GET/POST skor kuis
+        └── index.js                # Entry Express + pasang route /api/...
